@@ -1,0 +1,22 @@
+[project]
+name = "groundwork-pr-reviewer"
+version = "0.2.0"
+description = "Evidence-first AI reviewer for GitHub pull requests"
+readme = "README.md"
+authors = [
+    { name = "Apishrana", email = "apishrana682@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+groundwork-pr-reviewer = "groundwork_pr_reviewer.__main__:main"
+groundwork-pr-reviewer-action = "groundwork_pr_reviewer.action:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "groundwork_pr_reviewer"
+module-root = "src"

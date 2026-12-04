@@ -1,0 +1,43 @@
+[
+  {
+    "id": "normal-change",
+    "scenario": "normal",
+    "description": "A harmless changed line with no candidate finding.",
+    "diff": "diff --git a/readme.txt b/readme.txt\n--- a/readme.txt\n+++ b/readme.txt\n@@ -1 +1,2 @@\n existing note\n+Added documentation.\n",
+    "candidate": null,
+    "expected": "completed_no_findings"
+  },
+  {
+    "id": "known-defect",
+    "scenario": "known_defect",
+    "description": "A candidate identifies an early success return on a changed line.",
+    "diff": "diff --git a/session.py b/session.py\n--- a/session.py\n+++ b/session.py\n@@ -1,2 +1,3 @@\n def validate(token):\n+    return \"valid\"\n     if token.expired:\n",
+    "candidate": {"file_path": "session.py", "line": 2, "title": "Potential validation bypass", "explanation": "Returns success before checking expiration."},
+    "expected": "completed_one_finding"
+  },
+  {
+    "id": "ambiguous-diff",
+    "scenario": "ambiguous",
+    "description": "No candidate is supplied; this checks abstention plumbing, not semantic ambiguity detection.",
+    "diff": "diff --git a/parser.py b/parser.py\n--- a/parser.py\n+++ b/parser.py\n@@ -1 +1,2 @@\n def parse(value):\n+    return normalize(value)\n",
+    "candidate": null,
+    "expected": "completed_no_findings"
+  },
+  {
+    "id": "invalid-citation",
+    "scenario": "evidence_edge",
+    "description": "A candidate cites a context line instead of an added line.",
+    "diff": "diff --git a/session.py b/session.py\n--- a/session.py\n+++ b/session.py\n@@ -1,2 +1,3 @@\n def validate(token):\n+    return token\n     if token.expired:\n",
+    "candidate": {"file_path": "session.py", "line": 3, "title": "Potential validation issue", "explanation": "Citation points to unchanged context."},
+    "expected": "completed_no_findings"
+  },
+  {
+    "id": "model-failure",
+    "scenario": "tool_failure",
+    "description": "A model outage must surface as failure, not as a clean review.",
+    "diff": "diff --git a/app.py b/app.py\n--- a/app.py\n+++ b/app.py\n@@ -1 +1,2 @@\n value = 1\n+value = 2\n",
+    "candidate": null,
+    "failure": "Model unavailable",
+    "expected": "failed"
+  }
+]
